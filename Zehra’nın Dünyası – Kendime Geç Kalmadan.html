@@ -1,0 +1,105 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zehra’nın Dünyası – Kendime Geç Kalmadan</title>
+<meta name="claude:search" content="Türkçe kişisel gelişim günlüğü: sabah ve gece ritüelleri, hedefler, alışkanlıklar, zaferler, duygu günlüğü, takvim ve raporlar. Pudra pembesi, sade bir tasarım.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbe9ee;--card:#fffaf8;--ink:#5a2a3c;--rose:#b76e79;--pink:#f4b8c8;--line:#efd0d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1620;--card:#3a202d;--ink:#fde8ee;--rose:#e3a3ae;--pink:#8d4a62;--line:#5c3345;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2a1620;--card:#3a202d;--ink:#fde8ee;--rose:#e3a3ae;--pink:#8d4a62;--line:#5c3345;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) radial-gradient(var(--pink) 1.5px,transparent 2px) 0 0/34px 34px;color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font:700 2.4rem/1.2 "Dancing Script",cursive;margin:8px 0;color:var(--rose)}h2{font-size:1.15rem;margin:0 0 8px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}
+button{cursor:pointer}button.on,button.go{background:var(--pink);font-weight:700}
+input:not([type=checkbox]),textarea,select{width:100%}textarea{min-height:64px}label{display:block;margin:8px 0;font-weight:700;font-size:.9rem}
+.c{background:var(--card);border:1px solid var(--line);border-radius:24px 24px 8px 24px;padding:16px;margin:12px 0;overflow-wrap:anywhere;white-space:pre-line}
+.c img{max-width:100%;max-height:220px;border-radius:12px;display:block}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.g button{padding:8px 0}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rose)}
+.ch{display:flex;align-items:flex-end;gap:2px;height:90px}.ch i{flex:1;background:var(--rose);min-height:2px;border-radius:4px 4px 0 0}
+.fly{position:fixed;pointer-events:none;animation:f 9s ease-in-out infinite;font-size:1.5rem}@keyframes f{50%{transform:translateY(-40px) rotate(14deg)}}
+.br{width:110px;height:110px;border-radius:50%;background:var(--pink);margin:24px auto;animation:b 10s ease-in-out infinite}@keyframes b{0%,100%{transform:scale(.6)}40%,60%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.fly,.br{animation:none}}
+</style></head><body><span class="fly" style="top:12%;right:4%">🦋</span><span class="fly" style="bottom:8%;left:2%;animation-delay:3s">✨</span><main id="m"></main>
+<script>
+const KEY='zehra1',M=document.getElementById('m');
+let D=[],bad=false;try{D=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){bad=true}
+const fmt=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(d),today=()=>fmt(new Date()),
+tr=s=>new Date(s+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'}),
+ago=n=>fmt(new Date(Date.now()-n*864e5)),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function h(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props);e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+const card=(...k)=>h('div',{className:'c'},...k),btn=(t,f,c)=>h('button',{type:'button',textContent:t,onclick:f,className:c||''}),title=t=>h('h2',{textContent:t});
+function save(){try{if(!bad)localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alarm('Kaydedilemedi: depolama dolu olabilir. Büyük fotoğrafları silmeyi dene.')}}
+function alarm(t){M.prepend(card(t,' ',btn('Tamam',e=>e.target.parentNode.remove())))}
+const of=t=>D.filter(x=>x.t===t),pick=a=>a[Math.floor(Math.random()*a.length)],day=a=>a[Math.floor(Date.parse(today())/864e5)%a.length];
+const del=x=>{let n=0;return btn('Sil',e=>{if(!n++){e.target.textContent='Emin misin? Tekrar bas';return}D=D.filter(y=>y!==x);save();draw()})};
+const OL=['Bolluk: Allah’ın lütfuyla hayatıma bolluk akıyor.','Bereket: Emeğim de vaktim de bereketleniyor.','Para: Helal kazancım artıyor, onu bilinçle yönetiyorum.','Kariyer: Hayırlı kapılar açılıyor, ben de hazırım.','Sağlık: Bedenim bir emanet, ona şefkatle bakıyorum.','Özgüven: Olduğum halimle değerliyim.','Aşk: Saygı ve huzur dolu bir sevgiye layığım.','Evlilik: Rabbim hakkımda hayırlı olanı nasip etsin.','Aile: Evimizde merhamet ve muhabbet çoğalıyor.','Huzur: Elimden geleni yapıyor, gerisine tevekkül ediyorum.'];
+const TASK=['10 dakika kitap oku','5 İngilizce kelime öğren','15 dakika yürü','Kendine bir teşekkür cümlesi yaz','Masanı toparla','Sevdiğin birine güzel bir mesaj at','Bir hayalin için 10 dakika araştırma yap'];
+const CATS=['Kariyer','Eğitim','Doktora','Finansal özgürlük','Evlilik','Aile','Sağlık','Spor','Seyahat','Sosyal yaşam','Kişisel gelişim','Sınırlarım','Kendime vakit'];
+/* alan: [anahtar, etiket, tip, seçenekler] */
+const F={
+morning:[['dua','Şükrüm ve duam','a'],['s1','Şükrettiğim 1. şey'],['s2','Şükrettiğim 2. şey'],['s3','Şükrettiğim 3. şey'],['niyet','Bugünkü niyetim'],['kendim','Bugün kendim için ne yapacağım?'],['gelecek','Gelecekteki Zehra’ya bugün nasıl yaklaşacağım?'],['ruh','Ruh halim (1 zor, 5 harika)','s',[1,2,3,4,5]],['enerji','Enerjim (1–5)','s',[1,2,3,4,5]]],
+night:[['sukur','Bugün neye şükrediyorum?','a'],['basari','Bugün ne başardım?','a'],['hayal','Hayallerime yaklaşmak için ne yaptım?','a'],['ogren','Kendim hakkında ne öğrendim?'],['uzen','Beni ne üzdü?'],['birak','Geride bırakmak istediğim'],['yarin','Yarın için niyetim']],
+goal:[['name','Hedefim'],['horizon','Zaman','s',['3 yıl','5 yıl','10 yıl']],['cat','Alan','s',CATS],['text','Açıklama','a'],['due','Hedef tarihi','date'],['steps','Küçük adımlar (her satıra bir tane)','a'],['img','Görsel','file']],
+win:[['name','Başarım'],['date','Tarih','date'],['cat','Kategori','s',CATS],['goal','İlgili hedef','goal'],['text','Açıklama','a'],['img','Fotoğraf','file']],
+pride:[['name','Başlık'],['cat','Tür','s',['Geçmiş başarım','Güzel anım','Kendime not','Aştığım zorluk','Sevdiğim özelliğim']],['text','Anlat','a'],['img','Fotoğraf','file']],
+habit:[['name','Alışkanlığım']],task:[['name','Görev'],['date','Gün','date']],
+capsule:[['name','Mektubun adı'],['open','Açılma tarihi','date'],['text','Sevgili gelecekteki ben…','a']],
+rem:[['name','Hatırlat'],['date','Tarih','date'],['time','Saat','time'],['rep','Tekrar','s',['Bir kez','Her gün','Her hafta','Her ay']]]};
+let tab='Bugün',edit=null,sel=today(),month=today().slice(0,7),span=7,sample=null,busy=false,draft='';
+function photo(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/Math.max(i.width,i.height)),c=h('canvas',{width:i.width*k,height:i.height*k});c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};i.onerror=()=>alarm('Bu fotoğraf açılamadı; JPG veya PNG dene.');i.src=r.result};r.readAsDataURL(f)}
+function form(t,old,label){const v={...old},box=card(title(label));
+for(const[k,l,ty,o]of F[t]){let e;
+if(ty==='a')e=h('textarea');else if(ty==='s'||ty==='goal'){e=h('select');const list=ty==='s'?o.map(x=>[x,x]):[['','Seçme'],...of('goal').map(g=>[g.id,g.name])];e.append(...list.map(([a,b])=>h('option',{value:a,textContent:b})))}else e=h('input',{type:ty||'text'});
+if(ty==='file'){e.accept='image/*';e.onchange=()=>e.files[0]&&photo(e.files[0],u=>v[k]=u)}else{if(ty==='date'&&!v[k])v[k]=today();if(v[k]!=null)e.value=v[k];else if(ty==='s')v[k]=e.value;e.oninput=()=>v[k]=e.value}
+box.append(h('label',{},l,e))}
+box.append(btn('Kaydet',()=>{if(F[t][0][0]==='name'&&!(v.name||'').trim())return alarm('Önce bir ad yaz.');const x=D.find(y=>y.id===v.id);if(x)Object.assign(x,v);else D.push({date:today(),...v,t,id:uid()});edit=null;save();draw();alarm('Kaydedildi 💗')},'go'));return box}
+const lab=(t,k)=>(F[t]||[]).find(f=>f[0]===k)?.[1];
+function show(x){const c=card(h('small',{textContent:tr(x.date)}));
+if(x.img)c.append(h('img',{src:x.img,alt:x.name||''}));
+if(x.t==='capsule'&&x.open>today()){c.append(title('🔒 '+x.name),'Açılacağı gün: '+tr(x.open),h('br'))}
+else{if(x.name)c.append(title(x.name));if(x.cat)c.append((x.horizon?x.horizon+', ':'')+x.cat+'\n');
+if(x.t==='morning'||x.t==='night')c.append(title(x.t==='morning'?'Sabahım':'Gecem'),F[x.t].filter(f=>x[f[0]]).map(f=>f[1]+': '+x[f[0]]).join('\n'),h('br'));else if(x.text)c.append(x.text+'\n');
+if(x.goal){const g=D.find(y=>y.id===x.goal);if(g)c.append('Hedef: '+g.name+'\n')}
+if(x.t==='rem')c.append(x.time+' · '+x.rep+'\n');
+if(x.t==='goal'){const s=(x.steps||'').split('\n').map(a=>a.trim()).filter(Boolean),d=x.done||(x.done={}),p=s.length?Math.round(s.filter(a=>d[a]).length/s.length*100):0;
+c.append('Hedef tarihi: '+tr(x.due),h('div',{className:'bar'},h('i',{style:'width:'+p+'%'})),'%'+p+' tamamlandı',...s.map(a=>h('label',{},h('input',{type:'checkbox',checked:!!d[a],onchange:()=>{d[a]?delete d[a]:d[a]=today();save();draw()}}),' '+a)))}
+if(x.t==='habit'){const d=x.done||(x.done=[]),n=k=>d.filter(a=>a>ago(k)).length,on=d.includes(today());c.append('Son 7 gün: '+n(7)+'/7, son 30 gün: '+n(30)+'/30\n',btn(on?'✓ Bugün tamam':'Bugün yaptım',()=>{x.done=on?d.filter(a=>a!==today()):[...d,today()];save();draw()},on?'on':'go'),' ')}
+if(x.t==='task')c.append(btn(x.ok?'✓ Tamamlandı':'Tamamla',()=>{x.ok=!x.ok;save();draw()},x.ok?'on':'go'),' ',btn('Yarına ertele',()=>{x.date=ago(-1);save();draw()}),' ')}
+if(F[x.t]&&!(x.t==='capsule'&&x.open>today()))c.append(btn('Düzenle',()=>{edit=x;tab={morning:'Sabah',night:'Gece',goal:'Hayaller',win:'Zaferler',pride:'Gurur',habit:'Alışkanlık',task:'Görevler',capsule:'Kapsül',rem:'Hatırlatıcı'}[x.t];draw();scrollTo(0,0)}),' ');c.append(del(x));return c}
+function section(t,label){const a=of(t).sort((p,q)=>q.date.localeCompare(p.date));return[form(t,edit?.t===t?edit:{},edit?.t===t?'Düzenliyorum':label),...(a.length?a.map(show):[card('Henüz kayıt yok. İlkini yukarıdan ekle 🌸')])]}
+function remember(){const a=D.filter(x=>x.t==='win'||x.t==='pride');return a.length?pick(a):null}
+const power=()=>btn('Gücünü hatırla 💪',()=>{const x=remember();M.querySelector('#mem').replaceChildren(x?show(x):card('İlk zaferini ekle; burada sana hatırlatacağım.'))},'go');
+async function ask(){if(!sample||busy||!draft.trim())return;const text=draft.trim();D.push({t:'chat',id:uid(),date:today(),name:'Zehra',text});draft='';busy=true;save();draw();
+try{const r=await sample([{role:'user',content:'Sen sıcak, yargılamayan bir Türkçe duygu günlüğü arkadaşısın. Teşhis koyma. Empati göster, farklı bir bakış sun, kontrol edebileceklerini ayır, uygulanabilir bir iki adım öner, kısa bir olumlama yaz, gerekiyorsa bir soru sor. İnancına saygılı ol. Kendine zarar verme riski sezersen onu hemen 112’yi aramaya ve güvendiği birine ulaşmaya yönlendir.\n\nSon konuşmalar:\n'+of('chat').slice(-10).map(x=>x.name+': '+x.text).join('\n')}],{cache:false});D.push({t:'chat',id:uid(),date:today(),name:'Yol arkadaşın',text:r.text})}catch(e){draft=text;setTimeout(()=>alarm('Yapay zekâ şu an yanıt veremedi. Yazdığın kayıtlı; sonra tekrar deneyebilirsin.'))}busy=false;save();draw()}
+function range(){return Array.from({length:span===365?12:span},(_,i,)=>{if(span===365){const d=new Date(today().slice(0,7)+'-15');d.setMonth(d.getMonth()-11+i);return fmt(d).slice(0,7)}return ago(span-1-i)})}
+function chart(name,fn){const k=range(),v=k.map(fn),mx=Math.max(1,...v);return card(title(name),h('div',{className:'ch'},v.map((n,i)=>h('i',{title:k[i]+': '+n,style:'height:'+n/mx*100+'%'}))),'Toplam: '+Math.round(v.reduce((a,b)=>a+b,0)*10)/10+', en yüksek: '+Math.round(mx*10)/10)}
+const V={
+'Bugün':()=>{const H=+new Intl.DateTimeFormat('tr',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Istanbul'}).format(),hb=of('habit');return[card(title(H<5?'Gece sakin, sen de dinlen 🌙':H<12?'Günaydın, bugün senin 🌷':H<18?'İyi günler, adım adım ✨':'İyi akşamlar, yumuşak bir kapanış 💗'),tr(today())+'\n\n'+day(OL)),card(title('Bugünün özeti'),`Alışkanlık: ${hb.filter(x=>x.done?.includes(today())).length}/${hb.length}\nZafer: ${of('win').filter(x=>x.date===today()).length}\nGörev: ${of('task').filter(x=>x.date===today()&&x.ok).length}`),power(),h('div',{id:'mem'})]},
+'Sabah':()=>[card(title('Bugünün olumlamaları'),[0,3,6].map(i=>OL[(Math.floor(Date.parse(today())/864e5)+i)%10]).join('\n')),h('details',{className:'c'},h('summary',{textContent:'Tüm olumlamalar'}),OL.join('\n')),form('morning',edit?.t==='morning'?edit:of('morning').find(x=>x.date===today())||{},'Sabah ritüelim')],
+'Gece':()=>[form('night',edit?.t==='night'?edit:of('night').find(x=>x.date===today())||{},'Gece ritüelim'),card('🌙 Elhamdülillah, bugünün nasibine. Yapamadıklarımı yarına, kalbimi Allah’a emanet ediyorum. Huzurla uyuyorum.')],
+'Hayaller':()=>section('goal','Gelecekteki Zehra için hedef'),
+'Zaferler':()=>section('win','Küçük ya da büyük bir zafer'),
+'Gurur':()=>[power(),h('div',{id:'mem'}),...section('pride','Gurur panoma ekle'),...of('win').map(show)],
+'Alışkanlık':()=>section('habit','Yeni alışkanlık'),
+'Görevler':()=>{const s=day(TASK);let i=TASK.indexOf(s);const p=h('b',{textContent:s});return[card(title('İstersen bugün'),p,h('br'),btn('Değiştir',()=>p.textContent=TASK[++i%TASK.length]),' ',btn('Listeme ekle',()=>{D.push({t:'task',id:uid(),date:today(),name:p.textContent});save();draw()},'go')),...section('task','Kendi görevim')]},
+'İçimi Döküyorum':()=>{const ta=h('textarea',{value:draft,placeholder:'Bugün içimde…',oninput:e=>draft=e.target.value}),ok=h('input',{type:'checkbox'});return[card(sample?'Onay verirsen yazdığın ve son konuşmaların Claude’a gönderilir. Bu bir terapi ya da teşhis değildir.':'Yapay zekâ bu görünümde hazır değil. Rehberli modla yazabilirsin:\n• Ne oldu?\n• Ne hissettim?\n• Neyi kontrol edebilirim?\n• Bir arkadaşıma ne derdim?\n• Atacağım küçük adım ne?'),...of('chat').map(show),card(ta,sample&&h('label',{},ok,' Yapay zekâya göndermeyi onaylıyorum'),sample&&btn(busy?'Yazıyor…':'Gönder ve sohbet et',()=>ok.checked?ask():alarm('Göndermek için onay kutusunu işaretle.'),'go'),' ',btn('Yalnızca kaydet',()=>{if(!draft.trim())return;D.push({t:'chat',id:uid(),date:today(),name:'Zehra',text:draft});draft='';save();draw()}))]},
+'Kapsül':()=>section('capsule','Gelecekteki kendime mektup'),
+'Hatırlatıcı':()=>[card('Hatırlatmalar uygulama açıkken görünür. Kapalıyken bildirim için sunucu ve push altyapısı gerekir.','\n',btn('Bildirim izni iste',async()=>{try{alarm(await Notification.requestPermission()==='granted'?'İzin verildi.':'İzin verilmedi; uyarılar sayfada görünecek.')}catch(e){alarm('Bu görünüm bildirimi desteklemiyor.')}})),...section('rem','Yeni hatırlatıcı')],
+'Rapor':()=>{const c=(t,k)=>of(t).filter(x=>x.date.startsWith(k)).length;return[card([[1,'Günlük'],[7,'Haftalık'],[30,'Aylık'],[365,'Yıllık']].map(([n,l])=>btn(l,()=>{span=n;draw()},span===n?'on':''))),
+chart('Alışkanlıklar',k=>of('habit').reduce((s,x)=>s+(x.done||[]).filter(d=>d.startsWith(k)).length,0)),chart('Başarılar',k=>c('win',k)),
+chart('Hayal adımları',k=>of('goal').reduce((s,x)=>s+Object.values(x.done||{}).filter(d=>d.startsWith(k)).length,0)+of('win').filter(x=>x.goal&&x.date.startsWith(k)).length),
+chart('Şükürler',k=>[...of('morning'),...of('night')].filter(x=>x.date.startsWith(k)).reduce((s,x)=>s+[x.s1,x.s2,x.s3,x.sukur].filter(Boolean).length,0)),
+chart('Ruh hali (ortalama)',k=>{const a=of('morning').filter(x=>x.date.startsWith(k));return a.length?a.reduce((s,x)=>s+ +x.ruh,0)/a.length:0}),chart('Tamamlanan görevler',k=>of('task').filter(x=>x.ok&&x.date.startsWith(k)).length)]},
+'Enerji':()=>[card(title('Nefes al'),'Daire büyürken nefes al, beklerken tut, küçülürken ver.',h('div',{className:'br'})),card(title('Rahatla'),'Omuzlarını kaldır, 5 saniye tut, bırak.\nÇevrende gördüğün 5, dokunduğun 4, duyduğun 3 şeyi say.'),(()=>{const c=card(pick(OL));return h('div',{},c,btn('Bana sevgi dolu bir kart ver 💌',()=>c.textContent=pick([...OL,'Yavaşlamak vazgeçmek değildir.','Kendine en sevdiğin arkadaşın gibi davran.','Bugüne kadar geldin; bu senin gücün.']),'go'))})(),power(),h('div',{id:'mem'})],
+'Takvim':()=>{const[y,m]=month.split('-').map(Number),mv=n=>()=>{month=fmt(new Date(Date.UTC(y,m-1+n,15))).slice(0,7);draw()},g=h('div',{className:'g'},['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(a=>h('b',{textContent:a})));
+for(let i=0;i<(new Date(y,m-1,1).getDay()+6)%7;i++)g.append(h('span'));
+const has=d=>D.filter(x=>x.date===d||x.done?.includes?.(d)||(x.t==='goal'&&Object.values(x.done||{}).includes(d)));
+for(let i=1;i<=new Date(y,m,0).getDate();i++){const d=month+'-'+String(i).padStart(2,'0');g.append(btn(i+(has(d).length?'•':''),()=>{sel=d;draw()},d===sel?'on':''))}
+return[card(btn('‹ Önceki',mv(-1)),' ',new Date(y,m-1,15).toLocaleDateString('tr-TR',{month:'long',year:'numeric'}),' ',btn('Sonraki ›',mv(1)),g),title(tr(sel)),...has(sel).map(show)]},
+'Yedek':()=>{const ta=h('textarea',{placeholder:'Yedek metni'});return[card(title('Yedekle ve geri yükle'),'Verilerin bu tarayıcıda saklanır (şifresiz). Yedeği güvenli bir yere koy. Cihazlar arası eşitleme için giriş sistemi ve şifreli bir sunucu veritabanı gerekir.',ta,btn('Yedek metni oluştur',()=>{ta.value=JSON.stringify(D);ta.select();navigator.clipboard?.writeText(ta.value).then(()=>alarm('Yedek panoya kopyalandı.'),()=>{})},'go'),' ',btn('Bu metinden geri yükle',()=>{try{const a=JSON.parse(ta.value);if(!Array.isArray(a)||!a.every(x=>x.t&&x.id&&x.date))throw 0;const ids=new Set(a.map(x=>x.id));D=[...D.filter(x=>!ids.has(x.id)),...a];save();draw();alarm('Yedek geri yüklendi.')}catch(e){alarm('Bu metin geçerli bir yedek değil.')}}))]}};
+function draw(){M.replaceChildren(h('h1',{textContent:'Hoş geldin, güzel Zehra!'}),'Zehra’nın Dünyası – Kendime Geç Kalmadan',h('nav',{},Object.keys(V).map(k=>btn(k,()=>{tab=k;edit=null;draw()},k===tab?'on':''))),...V[tab]().filter(Boolean));if(bad)alarm('Kayıtlı veri okunamadı. Üzerine yazmamak için kaydetme kapalı.')}
+setInterval(()=>{const now=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}),d=today();for(const r of of('rem')){const due=r.rep==='Bir kez'?r.date===d:r.date<=d&&(r.rep==='Her gün'||(r.rep==='Her hafta'?(Date.parse(d)-Date.parse(r.date))%6048e5===0:r.date.slice(8)===d.slice(8)));if(due&&now>=r.time&&r.fired!==d){r.fired=d;save();alarm('🔔 '+r.name);try{new Notification(r.name)}catch(e){}}}},15000);
+draw();
+window.claude?.use('sample').then(s=>{sample=s;if(tab==='İçimi Döküyorum')draw()}).catch(()=>{});
+</script></body></html>
